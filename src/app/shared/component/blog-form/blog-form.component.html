@@ -1,0 +1,34 @@
+<form #blogForm="ngForm"
+    (ngSubmit)="onBlogAdd()">
+    <div class="form-group">
+        <label for="title">Blog Title</label>
+        <input type="text"
+        required
+        class="form-control"
+        ngModel
+        name="title"
+        #title="ngModel">
+
+        <strong class="text-danger" *ngIf="title.touched && title.hasError('required')">
+            Title has Required Field
+        </strong>
+    </div>
+
+    <div class="form-group">
+        <label for="content">Blog Content</label>
+        <input type="text"
+        required
+        class="form-control"
+        ngModel
+        name="content"
+        #content="ngModel">
+
+        <strong class="text-danger" *ngIf="content.touched && content.hasError('required')">
+            Content has Required Field
+        </strong>
+    </div>
+
+    <button *ngIf="!isInEditMode" class="btn btn-primary btn-block" [disabled]="blogForm.invalid">Add Blog</button>
+    <button *ngIf="isInEditMode" type="button" class="btn btn-warning btn-block" (click)="onUpdate()">Update Blog</button>
+</form>
+
